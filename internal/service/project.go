@@ -11,9 +11,10 @@ import (
 
 // 统一错误定义。handler 层据此映射 HTTP 状态码。
 var (
-	ErrNotFound  = errors.New("资源不存在或无权限")
-	ErrForbidden = errors.New("无权限执行该操作")
-	ErrLastAdmin = errors.New("不能撤销项目最后一名管理员，请先指定接替者")
+	ErrNotFound       = errors.New("资源不存在或无权限")
+	ErrForbidden      = errors.New("无权限执行该操作")
+	ErrLastAdmin      = errors.New("不能撤销项目最后一名管理员，请先指定接替者")
+	ErrInvalidRefresh = errors.New("刷新令牌无效或已过期")
 )
 
 // ProjectService 承载项目、子项目、成员与角色的业务规则。

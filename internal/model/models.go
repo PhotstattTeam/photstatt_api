@@ -47,6 +47,7 @@ type User struct {
 	Name          string    `gorm:"size:100;not null" json:"name"`
 	PasswordHash  string    `gorm:"size:255;not null" json:"-"`
 	IsSystemAdmin bool      `gorm:"not null;default:false" json:"is_system_admin"`
+	TokenVersion  uint      `gorm:"not null;default:0" json:"-"` // 登出/改密后 +1，使旧 access token 全部失效
 	CreatedAt     time.Time `json:"created_at"`
 	UpdatedAt     time.Time `json:"updated_at"`
 }
@@ -177,4 +178,55 @@ type Comment struct {
 	UserID    uint      `json:"user_id"`
 	Content   string    `gorm:"type:text;not null" json:"content"`
 	CreatedAt time.Time `json:"created_at"`
+}
+
+// RefreshToken 刷新令牌。存的是哈希后的值，不落明文。
+type RefreshToken struct {
+	ID        uint       `gorm:"primaryKey" json:"id"`
+	UserID    uint       `gorm:"index;not null" json:"user_id"`
+	Hash      string     `gorm:"size:64;uniqueIndex;not null" json:"-"`
+	ExpiresAt time.Time  `gorm:"not null" json:"expires_at"`
+	RevokedAt *time.Time `json:"revoked_at"` // 非空表示已吊销（登出/轮换）
+	CreatedAt time.Time  `json:"created_at"`
+}
+
+// RBAC 角色作用域。
+const (
+	RoleScopeGlobal   = "global"   // 全局角色（如系统管理员）
+	RoleScopeProject  = "project"  // 项目内角色（绑定到 ProjectMember）
+	RoleScopePersonal = "personal" // 个人空间角色（本人）
+)
+
+// 内置角色名（项目内 admin/member 沿用 RoleAdmin/RoleMember）。
+const (
+	RoleSystemAdmin = "system_admin"
+	RoleViewer      = "viewer"
+)
+
+// RBAC 权限点（字符串常量，便于扩展与审计展示）。
+const (
+	PermProjectManage  = "project.manage"   // 项目级写操作：创建/归档/删除/成员管理
+	PermIssueManage    = "issue.manage"     // Issue 增删改
+	PermIssueComment   = "issue.comment"    // 评论 Issue
+	PermPlanManage     = "plan.manage"      // 项目计划/任务增删改
+	PermPersonalManage = "personal.manage"  // 个人计划/计划组
+	PermAdminAll       = "admin.all"        // 系统级：管理所有资源
+)
+
+// Role RBAC 角色定义。Scope 决定角色生效范围。
+type Role struct {
+	ID        uint      `gorm:"primaryKey" json:"id"`
+	Name      string    `gorm:"size:50;uniqueIndex;not null" json:"name"`
+	Scope     string    `gorm:"size:20;not null;default:project" json:"scope"`
+	Builtin   bool      `gorm:"not null;default:false" json:"builtin"`
+	CreatedAt time.Time `json:"created_at"`
+	UpdatedAt time.Time `json:"updated_at"`
+}
+
+// RolePermission 角色 × 权限点（多对多）。
+type RolePermission struct {
+	ID           uint   `gorm:"primaryKey" json:"id"`
+	RoleID       uint   `gorm:"index:idx_role_perm,unique,priority:1;not null" json:"role_id"`
+	Permission   string `gorm:"index:idx_role_perm,unique,priority:2;size:50;not null" json:"permission"`
+	CreatedAt    time.Time `json:"created_at"`
 }

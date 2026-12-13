@@ -15,22 +15,27 @@
 | Go | 后端开发语言 |
 | Gin | Web 框架，用来处理 HTTP 请求 |
 | GORM | ORM 框架，用来操作数据库 |
-| SQLite | 本地开发时使用的数据库 |
-| PostgreSQL | 后续部署到服务器时使用 |
-| JWT | 用户登录认证 |
+| SQLite | 本地开发时使用的数据库（默认） |
+| PostgreSQL | 部署时使用的数据库，通过环境变量切换 |
+| JWT | 用户登录认证（access + refresh 双令牌） |
 | bcrypt | 对用户密码进行加密存储 |
+| Swagger/OpenAPI | 自动生成的接口文档 |
+| go test | 单元测试 |
 
- 为什么本地使用 SQLite？
+ 数据库选择
 
-因为本地开发的时候不想额外安装 PostgreSQL 或者 Docker，所以先使用 SQLite。
+本地开发默认使用 SQLite，不需要额外安装 PostgreSQL 或 Docker，只要一个数据库文件就能跑起来，比较方便。
 
-SQLite 不需要单独启动数据库服务，只要有一个数据库文件就可以使用，比较方便。
+部署时通过环境变量切到 PostgreSQL（已接入 postgres 驱动）：
 
-等以后需要部署到服务器时，再切换成 PostgreSQL。
+```env
+DB_DRIVER=postgres
+DB_DSN=host=localhost user=postgres password=postgres dbname=consiliumous port=5432 sslmode=disable
+```
 
-目前使用 GORM 操作数据库，所以切换数据库时不需要修改大部分业务代码，主要修改数据库连接配置和驱动即可。
+使用 GORM 操作数据库，切换驱动时业务代码基本不用改，只改连接配置即可。
 
-表结构目前放在 `internal/model/models.go` 中，项目启动时会通过 GORM 的 AutoMigrate 自动创建和更新表。
+表结构放在 `internal/model/models.go` 中，项目启动时通过 GORM 的 AutoMigrate 自动创建和更新表；内置角色/权限等「只执行一次」的版本化变更放在 `internal/database/migrations.go`，启动时自动按顺序执行。
 
  二、怎么运行项目
 
@@ -54,6 +59,20 @@ go run ./cmd/server
 
 第一次启动时，会在当前目录下生成 `consiliumous.db` 数据库文件，同时自动创建需要的数据表。
 
+启动后可访问 Swagger 接口文档：
+
+```text
+http://localhost:8081/swagger/index.html
+```
+
+运行单元测试：
+
+```bash
+go test ./...
+```
+
+如需本地演示数据，启动前设置 `SEED_DEMO=true`，会写入一个演示账号（demo@example.com / demo123456）及示例个人计划。
+
 三、目前已经实现的功能
 
 目前后端已经完成了 PRD 第一版中规划的大部分功能，下面简单记录一下已经做好的接口。
@@ -69,12 +88,14 @@ go run ./cmd/server
 
 | 请求方式 | 接口 | 作用 |
 | --- | --- | --- |
-| POST | `/api/auth/register` | 用户注册，成功后返回 Token |
-| POST | `/api/auth/login` | 用户登录，成功后返回 Token |
+| POST | `/api/auth/register` | 用户注册，成功后返回令牌对 |
+| POST | `/api/auth/login` | 用户登录，成功后返回令牌对 |
+| POST | `/api/auth/refresh` | 用 refresh token 换取新的令牌对 |
+| POST | `/api/auth/logout` | 登出，使 access token 失效并吊销 refresh token |
 | GET | `/api/me` | 获取当前登录用户的信息 |
 | GET | `/api/users/search?q=` | 根据姓名或邮箱搜索用户 |
 
-用户登录后使用 JWT Token 进行身份验证。
+登录后使用 JWT 进行身份验证：返回短时 `access_token`（默认 15 分钟，带版本号）+ 长时 `refresh_token`（默认 7 天，落库只存哈希）。access token 过期后用 refresh 接口换取新令牌对；登出会递增 token 版本号，使该用户所有已签发的 access token 立即失效。
 
 3. 项目管理
 
@@ -354,7 +375,13 @@ backend/
 根据第一版 PRD，目前后端已经完成了以下功能：
 
 - [x] 用户注册和登录
-- [x] JWT 身份验证
+- [x] JWT 身份验证（access + refresh 双令牌）
+- [x] 令牌刷新与登出
+- [x] PostgreSQL 接入（可切换，本地默认 SQLite）
+- [x] RBAC 权限（角色 → 权限点）
+- [x] 版本化迁移与演示种子数据
+- [x] Swagger/OpenAPI 接口文档
+- [x] 单元测试（auth / RBAC）
 - [x] 项目管理
 - [x] 子项目管理
 - [x] 项目成员管理

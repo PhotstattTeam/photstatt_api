@@ -25,12 +25,9 @@ func IsSystemAdmin(db *gorm.DB, userID uint) (bool, error) {
 }
 
 // IsProjectAdmin 判断用户是否为某项目的管理员。
+// 通过 RBAC 解析：拥有 project.manage 权限的角色即视为管理员。
 func IsProjectAdmin(db *gorm.DB, projectID, userID uint) (bool, error) {
-	var count int64
-	err := db.Model(&model.ProjectMember{}).
-		Where("project_id = ? AND user_id = ? AND role = ?", projectID, userID, model.RoleAdmin).
-		Count(&count).Error
-	return count > 0, err
+	return projectRoleHasPermission(db, projectID, userID, model.PermProjectManage)
 }
 
 // IsProjectMember 判断用户是否为某项目的成员（任意角色）。

@@ -20,6 +20,11 @@ func (h *Handler) requireAdmin(c *gin.Context) bool {
 }
 
 // AdminListUserPlans 系统管理员查看某用户的个人计划（PRD 权限矩阵表 D）。
+//	@Summary		查看指定用户个人计划
+//	@Tags			管理
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/admin/users/:userId/plans [get]
 func (h *Handler) AdminListUserPlans(c *gin.Context) {
 	if !h.requireAdmin(c) {
 		return
@@ -46,6 +51,11 @@ func (h *Handler) AdminListUserPlans(c *gin.Context) {
 }
 
 // AdminUpdateUserPlan 系统管理员修改某用户的个人计划。
+//	@Summary		修改指定用户个人计划
+//	@Tags			管理
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/admin/users/:userId/plans/:planId [put]
 func (h *Handler) AdminUpdateUserPlan(c *gin.Context) {
 	if !h.requireAdmin(c) {
 		return
@@ -69,6 +79,11 @@ func (h *Handler) AdminUpdateUserPlan(c *gin.Context) {
 }
 
 // AdminDeleteUserPlan 系统管理员删除某用户的个人计划。
+//	@Summary		删除指定用户个人计划
+//	@Tags			管理
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/admin/users/:userId/plans/:planId [delete]
 func (h *Handler) AdminDeleteUserPlan(c *gin.Context) {
 	if !h.requireAdmin(c) {
 		return

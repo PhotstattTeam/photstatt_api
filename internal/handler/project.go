@@ -11,6 +11,11 @@ import (
 )
 
 // CreateProject 创建项目。
+//	@Summary		创建项目
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects [post]
 func (h *Handler) CreateProject(c *gin.Context) {
 	var in service.CreateProjectInput
 	if err := c.ShouldBindJSON(&in); err != nil {
@@ -26,6 +31,11 @@ func (h *Handler) CreateProject(c *gin.Context) {
 }
 
 // ListProjects 我参与的项目。
+//	@Summary		项目列表
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects [get]
 func (h *Handler) ListProjects(c *gin.Context) {
 	ps, err := h.Project.ListForUser(middleware.CurrentUserID(c))
 	if err != nil {
@@ -36,6 +46,11 @@ func (h *Handler) ListProjects(c *gin.Context) {
 }
 
 // GetProject 项目详情。
+//	@Summary		项目详情
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id [get]
 func (h *Handler) GetProject(c *gin.Context) {
 	id, ok := parsePathID(c, "id")
 	if !ok {
@@ -50,6 +65,11 @@ func (h *Handler) GetProject(c *gin.Context) {
 }
 
 // ListMembers 项目成员列表。
+//	@Summary		项目成员列表
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/members [get]
 func (h *Handler) ListMembers(c *gin.Context) {
 	id, ok := parsePathID(c, "id")
 	if !ok {
@@ -64,6 +84,11 @@ func (h *Handler) ListMembers(c *gin.Context) {
 }
 
 // AddMember 添加成员。
+//	@Summary		添加成员
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/members [post]
 func (h *Handler) AddMember(c *gin.Context) {
 	id, ok := parsePathID(c, "id")
 	if !ok {
@@ -82,6 +107,11 @@ func (h *Handler) AddMember(c *gin.Context) {
 }
 
 // RemoveMember 移除成员。
+//	@Summary		移除成员
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/members/:userId [delete]
 func (h *Handler) RemoveMember(c *gin.Context) {
 	id, ok := parsePathID(c, "id")
 	if !ok {
@@ -99,6 +129,11 @@ func (h *Handler) RemoveMember(c *gin.Context) {
 }
 
 // RevokeAdmin 撤销管理员。接替者通过查询参数 successor_id 传入。
+//	@Summary		撤销管理员
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/admins/:userId/revoke [post]
 func (h *Handler) RevokeAdmin(c *gin.Context) {
 	id, ok := parsePathID(c, "id")
 	if !ok {
@@ -126,6 +161,11 @@ func (h *Handler) RevokeAdmin(c *gin.Context) {
 }
 
 // ArchiveProject 归档项目。
+//	@Summary		归档项目
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/archive [post]
 func (h *Handler) ArchiveProject(c *gin.Context) {
 	id, ok := parsePathID(c, "id")
 	if !ok {
@@ -140,6 +180,11 @@ func (h *Handler) ArchiveProject(c *gin.Context) {
 }
 
 // UnarchiveProject 取消归档项目。
+//	@Summary		取消归档
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/unarchive [post]
 func (h *Handler) UnarchiveProject(c *gin.Context) {
 	id, ok := parsePathID(c, "id")
 	if !ok {
@@ -154,6 +199,11 @@ func (h *Handler) UnarchiveProject(c *gin.Context) {
 }
 
 // DeleteProject 永久删除项目（仅系统管理员）。
+//	@Summary		删除项目
+//	@Tags			项目
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id [delete]
 func (h *Handler) DeleteProject(c *gin.Context) {
 	id, ok := parsePathID(c, "id")
 	if !ok {

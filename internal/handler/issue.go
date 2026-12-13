@@ -10,6 +10,11 @@ import (
 )
 
 // CreateIssue 新建 Issue。
+//	@Summary		新建 Issue
+//	@Tags			Issue
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/issues [post]
 func (h *Handler) CreateIssue(c *gin.Context) {
 	pid, ok := parsePathID(c, "id")
 	if !ok {
@@ -29,6 +34,11 @@ func (h *Handler) CreateIssue(c *gin.Context) {
 }
 
 // ListIssues 列出 Issue 池（支持筛选）。
+//	@Summary		Issue 列表
+//	@Tags			Issue
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/issues [get]
 func (h *Handler) ListIssues(c *gin.Context) {
 	pid, ok := parsePathID(c, "id")
 	if !ok {
@@ -48,6 +58,11 @@ func (h *Handler) ListIssues(c *gin.Context) {
 }
 
 // GetIssue 查看单个 Issue。
+//	@Summary		Issue 详情
+//	@Tags			Issue
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/issues/:issueId [get]
 func (h *Handler) GetIssue(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	issueID, ok2 := parsePathID(c, "issueId")
@@ -63,6 +78,11 @@ func (h *Handler) GetIssue(c *gin.Context) {
 }
 
 // UpdateIssue 编辑 Issue。
+//	@Summary		修改 Issue
+//	@Tags			Issue
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/issues/:issueId [put]
 func (h *Handler) UpdateIssue(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	issueID, ok2 := parsePathID(c, "issueId")
@@ -83,6 +103,11 @@ func (h *Handler) UpdateIssue(c *gin.Context) {
 }
 
 // DeleteIssue 删除 Issue。
+//	@Summary		删除 Issue
+//	@Tags			Issue
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/issues/:issueId [delete]
 func (h *Handler) DeleteIssue(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	issueID, ok2 := parsePathID(c, "issueId")
@@ -97,6 +122,11 @@ func (h *Handler) DeleteIssue(c *gin.Context) {
 }
 
 // ChangeIssueStatus 关闭 / 拒绝 Issue。
+//	@Summary		修改 Issue 状态
+//	@Tags			Issue
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/issues/:issueId/status [post]
 func (h *Handler) ChangeIssueStatus(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	issueID, ok2 := parsePathID(c, "issueId")
@@ -117,6 +147,11 @@ func (h *Handler) ChangeIssueStatus(c *gin.Context) {
 }
 
 // AddIssueComment 评论 Issue。
+//	@Summary		添加评论
+//	@Tags			Issue
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/issues/:issueId/comments [post]
 func (h *Handler) AddIssueComment(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	issueID, ok2 := parsePathID(c, "issueId")
@@ -139,6 +174,11 @@ func (h *Handler) AddIssueComment(c *gin.Context) {
 }
 
 // ListIssueComments 列出评论。
+//	@Summary		评论列表
+//	@Tags			Issue
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/issues/:issueId/comments [get]
 func (h *Handler) ListIssueComments(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	issueID, ok2 := parsePathID(c, "issueId")

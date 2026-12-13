@@ -10,6 +10,11 @@ import (
 )
 
 // CreatePlan 直接新建项目计划（不经过 Issue）。
+//	@Summary		创建计划
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans [post]
 func (h *Handler) CreatePlan(c *gin.Context) {
 	pid, ok := parsePathID(c, "id")
 	if !ok {
@@ -29,6 +34,11 @@ func (h *Handler) CreatePlan(c *gin.Context) {
 }
 
 // Schedule 勾选 Issue 批量排期。
+//	@Summary		批量排期
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/schedule [post]
 func (h *Handler) Schedule(c *gin.Context) {
 	pid, ok := parsePathID(c, "id")
 	if !ok {
@@ -48,6 +58,11 @@ func (h *Handler) Schedule(c *gin.Context) {
 }
 
 // ListPlans 列出项目计划。
+//	@Summary		计划列表
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans [get]
 func (h *Handler) ListPlans(c *gin.Context) {
 	pid, ok := parsePathID(c, "id")
 	if !ok {
@@ -67,6 +82,11 @@ func (h *Handler) ListPlans(c *gin.Context) {
 }
 
 // GetPlan 查看单个计划。
+//	@Summary		计划详情
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans/:planId [get]
 func (h *Handler) GetPlan(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	planID, ok2 := parsePathID(c, "planId")
@@ -82,6 +102,11 @@ func (h *Handler) GetPlan(c *gin.Context) {
 }
 
 // UpdatePlan 编辑计划。
+//	@Summary		修改计划
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans/:planId [put]
 func (h *Handler) UpdatePlan(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	planID, ok2 := parsePathID(c, "planId")
@@ -102,6 +127,11 @@ func (h *Handler) UpdatePlan(c *gin.Context) {
 }
 
 // AssignPlanOwner 分配/变更负责人。
+//	@Summary		修改计划负责人
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans/:planId/owner [put]
 func (h *Handler) AssignPlanOwner(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	planID, ok2 := parsePathID(c, "planId")
@@ -122,6 +152,11 @@ func (h *Handler) AssignPlanOwner(c *gin.Context) {
 }
 
 // LinkPlanIssue 把计划改挂到另一个 Issue。
+//	@Summary		关联 Issue
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans/:planId/issue [put]
 func (h *Handler) LinkPlanIssue(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	planID, ok2 := parsePathID(c, "planId")
@@ -142,6 +177,11 @@ func (h *Handler) LinkPlanIssue(c *gin.Context) {
 }
 
 // UnlinkPlanIssue 解除计划与 Issue 的关联。
+//	@Summary		解除 Issue 关联
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans/:planId/issue [delete]
 func (h *Handler) UnlinkPlanIssue(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	planID, ok2 := parsePathID(c, "planId")
@@ -157,6 +197,11 @@ func (h *Handler) UnlinkPlanIssue(c *gin.Context) {
 }
 
 // UpdatePlanState 负责人更新计划状态与进度。
+//	@Summary		修改计划状态与进度
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans/:planId/state [patch]
 func (h *Handler) UpdatePlanState(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	planID, ok2 := parsePathID(c, "planId")
@@ -177,6 +222,11 @@ func (h *Handler) UpdatePlanState(c *gin.Context) {
 }
 
 // CancelPlan 取消计划。
+//	@Summary		取消计划
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans/:planId/cancel [post]
 func (h *Handler) CancelPlan(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	planID, ok2 := parsePathID(c, "planId")
@@ -192,6 +242,11 @@ func (h *Handler) CancelPlan(c *gin.Context) {
 }
 
 // DeletePlan 删除计划。
+//	@Summary		删除计划
+//	@Tags			计划
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/projects/:id/plans/:planId [delete]
 func (h *Handler) DeletePlan(c *gin.Context) {
 	pid, ok1 := parsePathID(c, "id")
 	planID, ok2 := parsePathID(c, "planId")

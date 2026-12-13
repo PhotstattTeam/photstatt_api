@@ -2,6 +2,8 @@ package router
 
 import (
 	"github.com/gin-gonic/gin"
+	swaggerFiles "github.com/swaggo/files"
+	ginSwagger "github.com/swaggo/gin-swagger"
 
 	"consiliumous-backend/internal/config"
 	"consiliumous-backend/internal/handler"
@@ -17,17 +19,22 @@ func New(h *handler.Handler, cfg *config.Config) *gin.Engine {
 	r.GET("/health", h.Health)
 	r.GET("/version", h.Version)
 
+	// OpenAPI 文档
+	r.GET("/swagger/*any", ginSwagger.WrapHandler(swaggerFiles.Handler))
+
 	api := r.Group("/api")
 	{
 		auth := api.Group("/auth")
 		{
 			auth.POST("/register", h.Register)
 			auth.POST("/login", h.Login)
+			auth.POST("/refresh", h.Refresh)
 		}
 
 		// 需要登录
-		authed := api.Group("", middleware.Auth(cfg.JWTSecret))
+		authed := api.Group("", middleware.Auth(h.Auth.DB, cfg.JWTSecret))
 		{
+			authed.POST("/auth/logout", h.Logout)
 			authed.GET("/me", h.Me)
 			authed.GET("/users/search", h.SearchUsers)
 

@@ -10,6 +10,11 @@ import (
 )
 
 // SyncUpload 移动端一次性批量上传个人计划（幂等 + 冲突处理）。
+//	@Summary		批量上传个人计划
+//	@Tags			同步
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/sync/plans [post]
 func (h *Handler) SyncUpload(c *gin.Context) {
 	var in service.SyncUploadInput
 	if err := c.ShouldBindJSON(&in); err != nil {
@@ -25,6 +30,11 @@ func (h *Handler) SyncUpload(c *gin.Context) {
 }
 
 // SyncBind 记录移动端绑定后端域名事件（审计）。
+//	@Summary		记录后端绑定
+//	@Tags			同步
+//	@Security		BearerAuth
+//	@Success		200	{object}	gin.H
+//	@Router			/sync/bind [post]
 func (h *Handler) SyncBind(c *gin.Context) {
 	var in struct {
 		Domain string `json:"domain"`
